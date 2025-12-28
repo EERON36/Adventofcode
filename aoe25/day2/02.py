@@ -23,11 +23,11 @@ def find_invalid(number):
 
     for num in range(1, floor_lenght + 1):
         # check if / 2 is even
-        if lenght % num is not 0:
+        if lenght % num != 0:
             continue
         else:
             seq = number[0:num]
-            checker = num // floor_lenght
+            checker = lenght // num
 
             if seq * checker == number:
                 return True
@@ -38,7 +38,7 @@ def find_invalid(number):
 
 def main():
     invalid_id = 0
-    with open("test.txt", "r") as file:
+    with open("input.txt", "r") as file:
         # Loop 1
         for line in file:
             id_list = line.strip().split(",")
@@ -71,7 +71,9 @@ def main():
 
                     if find_invalid(s_str):
                         print(s_str)
-
+                        invalid_id += s
+                    # else:
+                    #     print("HOW DID WE END UP EHRE=")
                     # lenght_pairs = int(lenght_s / 2)
 
                     # if lenght_s % 2 == 0:
@@ -85,6 +87,8 @@ def main():
                     #         invalid_id = invalid_id + s
                     #     else:
                     #         continue
+
+    print(f"total is: {invalid_id}")
 
 
 if __name__ == "__main__":
